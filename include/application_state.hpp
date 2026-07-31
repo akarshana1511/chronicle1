@@ -4,7 +4,7 @@
 #include <string>
 #include <string_view>
 
-enum class AppState 
+enum class AppState{
     RUNNING,
     EXITING,
     UNKNOWN
