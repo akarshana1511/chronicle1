@@ -2,13 +2,14 @@ CXX = g++
 CXXFLAGS = -std=c++20 -Iinclude -Wall -Wextra
 
 SRC = \
-	src/main.cpp \
-	src/InputBuffer.cpp \
-	src/Console.cpp \
-	src/command.cpp \
-	src/executor.cpp
+	src/main.  \
+	src/InputBuffer.  \
+	src/Console.  \
+	src/command.  \
+	src/executor. \
+	src/Entity.cpp 
 
-OBJ = $(SRC:.cpp=.o)
+OBJ = $(SRC:. =.o)
 
 TARGET = chronicle
 
@@ -17,7 +18,7 @@ all: $(TARGET)
 $(TARGET): $(OBJ)
 	$(CXX) $(CXXFLAGS) -o $(TARGET) $(OBJ)
 
-%.o: %.cpp
+%.o: %. 
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 
