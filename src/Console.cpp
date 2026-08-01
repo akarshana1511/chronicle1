@@ -1,6 +1,8 @@
 #include "application_state.hpp"
+#include "command.hpp"
+#include "WorldState.hpp"
 
-AppState execute_command(InputBuffer &buff)
+AppState execute_command(InputBuffer &buff, WorldState &world)
 {
     std::string cmd = buff.get_command();
 
@@ -39,13 +41,20 @@ AppState execute_command(InputBuffer &buff)
         return AppState::UNKNOWN;
     }
 
-    std::cout << "[World command queued: " << cmd << "]\n";
+    Command command;
+
+    if (parseCommand(cmd, command))
+    {
+        execute(command, world);
+    }
+
     return AppState::RUNNING;
 }
 
 void run_console()
 {
     InputBuffer buff;
+    WorldState world;
     std::string line;
 
     while (true)
@@ -57,7 +66,7 @@ void run_console()
 
         buff.set_input(line);
 
-        AppState state = execute_command(buff);
+        AppState state = execute_command(buff, world);
 
         if (state == AppState::EXITING)
             break;
